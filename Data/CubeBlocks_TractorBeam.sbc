@@ -133,5 +133,57 @@
             <PCU>620</PCU>
         </Definition>
 
+        <!-- ================================================================= -->
+        <!--  WeaponCore Tractor Beam  -  3x3x3 LARGE grid turret                -->
+        <!--  Controlled entirely by WeaponCore (see Data/Scripts/CoreParts).    -->
+        <!--  Based on a ConveyorSorter so there is no vanilla turret AI to       -->
+        <!--  fight WeaponCore; WC drives the model's Gatling subparts itself.    -->
+        <!--  NOTE: re-uses the existing 3x3 turret mesh. That mesh was authored  -->
+        <!--  at small-grid scale, so on large grid it will look small inside the -->
+        <!--  7.5m footprint - swap in / rescale a large-grid mesh for final art. -->
+        <!-- ================================================================= -->
+        <Definition xsi:type="MyObjectBuilder_ConveyorSorterDefinition">
+            <Id>
+                <TypeId>ConveyorSorter</TypeId>
+                <SubtypeId>TractorBeamWC</SubtypeId>
+            </Id>
+            <DisplayName>Tractor Beam (WeaponCore)</DisplayName>
+            <Icon>Textures\GUI\Icons\Cubes\traction_turret.dds</Icon>
+            <CubeSize>Large</CubeSize>
+            <BlockTopology>TriangleMesh</BlockTopology>
+            <Size x="3" y="3" z="3"/>
+            <ModelOffset x="0" y="0" z="0"/>
+            <Model>Models\Cubes\Large\TractorBeamTurretSB.mwm</Model>
+            <UseModelIntersection>true</UseModelIntersection>
+            <Components>
+                <Component Subtype="SteelPlate" Count="40"/>
+                <Component Subtype="Construction" Count="20"/>
+                <Component Subtype="LargeTube" Count="6"/>
+                <Component Subtype="MetalGrid" Count="8"/>
+                <Component Subtype="Motor" Count="8"/>
+                <Component Subtype="Computer" Count="300"/>
+                <Component Subtype="Construction" Count="20"/>
+                <Component Subtype="SteelPlate" Count="20"/>
+            </Components>
+            <CriticalComponent Subtype="Computer" Index="0"/>
+            <MountPoints>
+                <MountPoint Side="Bottom" StartX="0" StartY="0" EndX="3" EndY="3"/>
+            </MountPoints>
+            <BuildProgressModels>
+                <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\TractorBeamTurretSB_Constr1.mwm"/>
+                <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\TractorBeamTurretSB_Constr2.mwm"/>
+            </BuildProgressModels>
+            <BlockPairName>TractorBeamWC</BlockPairName>
+            <Description>Gravity tractor turret driven by the WeaponCore framework. Aim at a grid and pull it in - or cycle to Push in the terminal to shove it away.</Description>
+            <MirroringY>Z</MirroringY>
+            <MirroringZ>Y</MirroringZ>
+            <EdgeType>Light</EdgeType>
+            <BuildTimeSeconds>40</BuildTimeSeconds>
+            <PCU>620</PCU>
+            <ResourceSinkGroup>Defense</ResourceSinkGroup>
+            <InventoryMaxVolume>0.384</InventoryMaxVolume>
+            <Public>true</Public>
+        </Definition>
+
     </CubeBlocks>
 </Definitions>

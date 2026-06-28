@@ -10,6 +10,7 @@
             <Name>LargeBlocks</Name>
             <ItemIds>
                 <string>LargeGatlingTurret/LargeAttractorTurret</string>
+                <string>ConveyorSorter/TractorBeamWC</string>
             </ItemIds>
         </Category>
         <Category xsi:type="MyObjectBuilder_GuiBlockCategoryDefinition">
@@ -32,6 +33,7 @@
             <Name>Ntech</Name>
             <ItemIds>
                 <string>LargeGatlingTurret/TractorBeam</string>
+                <string>ConveyorSorter/TractorBeamWC</string>
             </ItemIds>
         </Category>
     </CategoryClasses>
